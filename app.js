@@ -1,42 +1,132 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const stars=r=>'★'.repeat(Math.round(r))+'☆'.repeat(5-Math.round(r))+' '+r;
-const art=t=>{const D='<defs><linearGradient id="m" x1="0" x2="1"><stop offset="0" stop-color="#1b3a5e"/><stop offset=".35" stop-color="#4f7fb5"/><stop offset=".55" stop-color="#cfe2f7"/><stop offset="1" stop-color="#1b3a5e"/></linearGradient><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#b9d3f1"/><stop offset=".3" stop-color="#f4f9ff"/><stop offset="1" stop-color="#8fb0d6"/></linearGradient><linearGradient id="pk" x1="0" x2="1"><stop offset="0" stop-color="#b94a6a"/><stop offset=".4" stop-color="#e57a98"/><stop offset="1" stop-color="#8e2f4d"/></linearGradient><radialGradient id="sh"><stop offset="0" stop-color="#23466e" stop-opacity=".35"/><stop offset="1" stop-color="#23466e" stop-opacity="0"/></radialGradient></defs>';
- const S={
- lip:`<svg viewBox="0 0 120 200">${D}<ellipse cx="60" cy="188" rx="44" ry="8" fill="url(#sh)"/><rect x="34" y="96" width="52" height="84" rx="8" fill="url(#m)"/><rect x="34" y="92" width="52" height="8" fill="#e8d9a8"/><rect x="38" y="60" width="44" height="36" rx="5" fill="url(#gl)" stroke="#8fa7c4"/><path d="M42 60 L42 34 Q60 10 78 30 L78 60Z" fill="url(#pk)"/><path d="M50 56 L50 34 Q56 24 62 20" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="40" y="110" width="4" height="60" rx="2" fill="#fff" opacity=".35"/><text x="60" y="148" text-anchor="middle" font-family="Cormorant,serif" font-size="11" fill="#e8d9a8" letter-spacing="2">LUXE</text></svg>`,
- cream:`<svg viewBox="0 0 160 140">${D}<ellipse cx="80" cy="128" rx="62" ry="9" fill="url(#sh)"/><path d="M22 60 v52 q0 14 58 14 t58 -14 v-52z" fill="url(#gl)" stroke="#8fa7c4" stroke-width="2"/><ellipse cx="80" cy="60" rx="58" ry="14" fill="#eaf3fc" stroke="#8fa7c4" stroke-width="2"/><path d="M20 38 v22 q0 14 60 14 t60 -14 v-22z" fill="url(#m)"/><ellipse cx="80" cy="38" rx="60" ry="14" fill="#5d8cc0"/><ellipse cx="80" cy="36" rx="48" ry="9" fill="#8fb0d6"/><rect x="44" y="82" width="72" height="30" rx="4" fill="#fff" opacity=".9" stroke="#bcd4f2"/><text x="80" y="94" text-anchor="middle" font-family="Cormorant,serif" font-size="11" font-weight="700" fill="#2f7fc1" letter-spacing="2">CRÈME</text><text x="80" y="107" text-anchor="middle" font-family="Nunito,sans-serif" font-size="7" fill="#8fa7c4" letter-spacing="2">PARIS · 50 ML</text><path d="M30 70 v40" stroke="#fff" stroke-width="5" stroke-opacity=".6" stroke-linecap="round"/></svg>`,
- serum:`<svg viewBox="0 0 120 210">${D}<ellipse cx="60" cy="200" rx="40" ry="7" fill="url(#sh)"/><path d="M52 40 q8-34 16 0z" fill="#23466e"/><rect x="46" y="38" width="28" height="44" rx="6" fill="url(#m)"/><rect x="44" y="78" width="32" height="8" rx="3" fill="#e8d9a8"/><path d="M30 104 q0-18 16-18 h28 q16 0 16 18 v80 q0 12-14 12 h-32 q-14 0-14-12z" fill="url(#gl)" stroke="#8fa7c4" stroke-width="2"/><path d="M32 128 h56 v56 q0 10-12 10 h-32 q-12 0-12-10z" fill="#9cc4f0" opacity=".75"/><rect x="40" y="132" width="40" height="42" rx="3" fill="#fff" stroke="#bcd4f2"/><text x="60" y="150" text-anchor="middle" font-family="Cormorant,serif" font-size="10" font-weight="700" fill="#2f7fc1" letter-spacing="1.5">SERUM</text><text x="60" y="162" text-anchor="middle" font-family="Nunito,sans-serif" font-size="5.5" fill="#8fa7c4" letter-spacing="1">NIGHT REPAIR</text><rect x="36" y="100" width="5" height="80" rx="2" fill="#fff" opacity=".6"/></svg>`,
- gloss:`<svg viewBox="0 0 120 210">${D}<ellipse cx="60" cy="200" rx="36" ry="7" fill="url(#sh)"/><rect x="40" y="12" width="40" height="70" rx="10" fill="url(#m)"/><rect x="38" y="78" width="44" height="8" rx="3" fill="#e8d9a8"/><rect x="36" y="86" width="48" height="108" rx="16" fill="url(#gl)" stroke="#8fa7c4" stroke-width="2"/><rect x="42" y="110" width="36" height="74" rx="12" fill="url(#pk)" opacity=".85"/><path d="M48 112 v66" stroke="#fff" stroke-width="4" stroke-opacity=".6" stroke-linecap="round"/><text x="60" y="56" text-anchor="middle" font-family="Cormorant,serif" font-size="10" fill="#e8d9a8" letter-spacing="2" transform="rotate(-90 60 50)">GLOSS</text></svg>`,
- blush:`<svg viewBox="0 0 160 160">${D}<ellipse cx="80" cy="148" rx="60" ry="8" fill="url(#sh)"/><circle cx="80" cy="82" r="64" fill="url(#m)"/><circle cx="80" cy="82" r="58" fill="#dbe9fb"/><circle cx="80" cy="82" r="46" fill="url(#pk)"/><circle cx="80" cy="82" r="46" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M52 62 q14-18 36-14" stroke="#fff" stroke-opacity=".6" stroke-width="5" fill="none" stroke-linecap="round"/><text x="80" y="88" text-anchor="middle" font-family="Cormorant,serif" font-size="14" font-weight="700" fill="#fff" letter-spacing="3">BLUSH</text></svg>`};
- return S[t]||S.lip};
-function go(q,scroll=true){q=(q||'').trim().toLowerCase();
+const stars=r=>'★'.repeat(Math.round(r))+'☆'.repeat(5-Math.round(r));
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’'`]/g,'').replace(/[^a-zа-яё0-9]+/g,' ').trim();
+const lbl=(b,n)=>norm(n).startsWith(norm(b))?n:b+' '+n;
+const pct=(o,d)=>Math.round((1-d.price/o.price)*100);
+const IMG='image/';
+const PHOTOS={
+ cream:{'la mer':IMG+'Crème de la Mer/Crème de la Mer.jpg',cerave:IMG+'CERA VE/cera ve.jpg',nivea:IMG+'NIVEA/NIVEA.jpg',ponds:IMG+'Ponds/ponds.jpg',simple:IMG+'Simple/Simple.jpg','the ordinary':IMG+'The Ordinary/the ordinary.jpg'},
+ serum:{'estee lauder':IMG+'Estée Lauder/Estée Lauder.jpg','the ordinary':IMG+'The Ordinary/Hyaluronic Acid 2% + B5.jpg',garnier:IMG+'Hydra Bomb Serum.jpg','the inkey list':IMG+'The Inkey List/Hyaluronic Acid Serum.jpg','revolution skincare':IMG+'Revolution/Hydrating Serum.jpg'},
+ lip:{dior:IMG+'Dior/dior lip glow.jpg',nyx:IMG+'NUX/NYX lip oil.jpg'},
+ gloss:{'fenty beauty':IMG+'FENTY BEAUTY/Gloss Bomb Fenty beauty.jpg',nyx:IMG+'NUX/NYX lip oil.jpg'}};
+const MOOD_EXTRA=[IMG+'GLOW ME/GLOW ME.jpg',IMG+'VIVIEN SABO/Vivienne sabo.jpg'];
+function photoFor(item,type){const p=(PHOTOS[type]||{})[norm(item.brand)];if(!p)return '';
+ if(norm(item.brand)==='nyx'&&type==='lip'&&!/oil|gloss/i.test(item.name))return '';return p}
+window.imgFail=img=>{const d=document.createElement('div');d.className=(img.className||'')+' ph';d.textContent=img.dataset.brand||'';img.replaceWith(d)};
+function media(item,type,cls=''){const p=photoFor(item,type),b=(item.brand||'').replace(/"/g,'');
+ return p?`<img class="${cls}" src="${encodeURI(p)}" alt="${b} ${item.name}" data-brand="${b}" onerror="imgFail(this)">`:`<div class="${cls} ph">${b}</div>`}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2400)}
+
+let cur=null,sortKey='sim',maxP=999,page=null,turning=false;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- каталог ---- */
+function renderCards(){if(!cur)return;const m=cur;
+ const list=m.dupes.filter(d=>d.price<=maxP).sort((a,b)=>sortKey==='price'?a.price-b.price:sortKey==='rating'?b.rating-a.rating:b.sim-a.sim);
+ $('#cards').innerHTML=list.length?list.map((d,i)=>`<article class="pc" tabindex="0" role="button" aria-label="Открыть ${d.name}" style="animation-delay:${i*.05}s">
+  <div class="pc-media">${media(d,m.type,'pc-img')}<span class="badge">−${pct(m,d)}%</span></div>
+  <div class="pc-b"><div class="pc-brand">${d.brand}</div><h3>${d.name}</h3>
+  <div class="pc-row"><b>$${d.price}</b><s>$${m.price}</s><span>сходство ${d.sim}%</span></div>
+  <div class="pc-sub"><i>${stars(d.rating)}</i> ${d.rating}</div></div></article>`).join(''):'<p class="none">В таком бюджете двойников нет — подвинь ползунок ✿</p>';
+ $$('#cards .pc').forEach((el,i)=>{const open=()=>openProduct(m,list[i]);el.onclick=open;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}}})}
+function show(m){cur=m;const mx=Math.max(...m.dupes.map(d=>d.price));const sl=$('#maxp');sl.max=mx;sl.value=mx;maxP=mx;$('#maxv').textContent='$'+mx;
+ const best=Math.max(...m.dupes.map(d=>pct(m,d)));
+ $('#lux').innerHTML=`<div class="lux-img">${media(m,m.type)}</div><div><small>твоя мечта · ${m.brand}</small><h2>${m.name}</h2><p>${m.cat} · ${m.dupes.length} двойников · экономия до ${best}%</p></div><div class="lux-p"><b>$${m.price}</b><span>цена мечты</span></div>`;
+ $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.n===m.name));renderCards()}
+function go(q,open=true){q=(q||'').trim().toLowerCase();
  const m=q?PRODUCTS.find(p=>(p.name+' '+p.brand+' '+p.cat).toLowerCase().includes(q)):PRODUCTS[0];
- if(!m){$('#lux').innerHTML='<h2>Ничего не найдено</h2><p class="meta">Попробуйте Dior, La Mer, Fenty, YSL…</p>';$('#cards').innerHTML='';$('#arch').innerHTML='';}
- else{$('#lux').innerHTML=`<h2>${m.name}</h2><p class="meta">${m.brand} · ${m.cat} · ${stars(m.rating)}</p><p class="price">$${m.price}</p>`;
- $('#arch').innerHTML=art(m.type);
- $('#cards').innerHTML=m.dupes.map((d,i)=>`<div class="card" style="animation-delay:${i*.12}s"><b>${d.brand}</b><div>${d.name}</div><div>$${d.price} · ${stars(d.rating)}</div><div style="margin-top:10px"><span class="save-tag">−${Math.round((1-d.price/m.price)*100)}% · сходство ${d.sim}%</span></div><a target="_blank" rel="noopener" href="${d.shop}">Где купить</a></div>`).join('')}
- $('#lux').classList.add('in');$('#arch').classList.add('in');
- if(scroll)$('#results').scrollIntoView({behavior:'smooth'})}
+ if(!m){toast('Пока не нашли такое ✿ попробуй Dior, La Mer или Fenty');return}
+ show(m);if(open)nav('catalog')}
+$('#tabs').innerHTML=PRODUCTS.map(p=>`<button role="tab" data-n="${p.name}"><b>${p.brand}</b><span>${p.name.replace(p.brand,'').trim()||p.name}</span></button>`).join('');
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){const p=PRODUCTS.find(x=>x.name===b.dataset.n);$('#cards').classList.add('swap');setTimeout(()=>{show(p);$('#cards').classList.remove('swap')},180)}};
+$('#sort').onchange=e=>{sortKey=e.target.value;renderCards()};
+$('#maxp').oninput=e=>{maxP=+e.target.value;$('#maxv').textContent='$'+maxP;renderCards()};
+
+/* ---- модалка ---- */
+function openProduct(o,d){const save=pct(o,d),m=$('#product-modal');
+ $('#modal-content').innerHTML=`<div class="pm-media">${media(d,o.type)}<img class="pm-daisy" src="assets/daisy.svg" alt=""></div>
+ <div class="pm-info"><p class="pm-k">двойник для ${o.brand} ${o.name} ♡</p><h2>${d.name}</h2><p class="pm-brand">${d.brand}</p>
+ <div class="pm-rate">${stars(d.rating)}<em>${d.rating} / 5</em></div>
+ <div class="pm-price"><b>$${d.price}</b><s>$${o.price}</s><em>−${save}% · экономия $${o.price-d.price}</em></div>
+ <div class="sim"><div><span>Сходство с оригиналом</span><b>${d.sim}%</b></div><div class="tr"><i style="--w:${d.sim}%"></i></div></div>
+ <p class="pm-desc">${d.description||'Доступная альтернатива в той же категории.'}</p>
+ <dl class="specs"><div><dt>Категория</dt><dd>${o.cat}</dd></div><div><dt>Объём</dt><dd>${d.size||'см. на упаковке'}</dd></div><div><dt>Ключевые компоненты</dt><dd>${d.ingredients||'см. состав производителя'}</dd></div><div><dt>Эффект</dt><dd>${d.benefit||'Повседневный уход'}</dd></div></dl>
+ <a class="pm-buy" href="${d.shop}" target="_blank" rel="noopener">Где купить ↗</a>
+ <p class="pm-fine">Сходство — ориентировочная оценка по назначению и эффекту, а не идентичность состава. Проверяйте актуальный состав и цену в магазине.</p></div>`;
+ m.classList.add('open');m.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');$('#modal-close').focus()}
+function closeProduct(){const m=$('#product-modal');m.classList.remove('open');m.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open')}
+$('#modal-close').onclick=closeProduct;$('#product-modal').onclick=e=>{if(e.target.id==='product-modal')closeProduct()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProduct()});
+
+/* ---- главная ---- */
 $('#chips').innerHTML=[...new Set(PRODUCTS.map(p=>p.brand))].map(b=>`<span>${b}</span>`).join('');
-$('#chips').onclick=e=>{if(e.target.tagName=='SPAN'){$('#q').value=e.target.textContent;go(e.target.textContent)}};
+$('#chips').onclick=e=>{if(e.target.tagName==='SPAN'){$('#q').value=e.target.textContent;go(e.target.textContent)}};
+const nDupes=PRODUCTS.reduce((s,p)=>s+p.dupes.length,0),best=Math.max(...PRODUCTS.flatMap(p=>p.dupes.map(d=>pct(p,d))));
+$('#stat').textContent=`✿ ${PRODUCTS.length} люксовых мечт · ${nDupes} бюджетных двойников · экономия до ${best}% ✿`;
 $('#f').onsubmit=e=>{e.preventDefault();$('#sug').style.display='none';go($('#q').value)};
-$('#q').oninput=e=>{const v=e.target.value.trim().toLowerCase(),s=$('#sug');
- const r=v?PRODUCTS.filter(p=>(p.name+' '+p.brand).toLowerCase().includes(v)).slice(0,5):[];
+$('#q').oninput=e=>{const v=e.target.value.trim().toLowerCase(),s=$('#sug');const r=v?PRODUCTS.filter(p=>(p.name+' '+p.brand).toLowerCase().includes(v)).slice(0,5):[];
  s.innerHTML=r.map(p=>`<div data-n="${p.name}">${p.name}<small>${p.brand}</small></div>`).join('');s.style.display=r.length?'block':'none'};
 $('#sug').onclick=e=>{const d=e.target.closest('div[data-n]');if(d){$('#q').value=d.dataset.n;$('#sug').style.display='none';go(d.dataset.n)}};
 document.addEventListener('click',e=>{if(!e.target.closest('.search'))$('#sug').style.display='none'});
-$('#mq').innerHTML=[...PRODUCTS,...PRODUCTS].map(p=>`<span>${p.brand}</span><span>✦</span>`).join('');
-const rows=PRODUCTS.flatMap(p=>p.dupes.map(d=>({a:p.brand+' '+p.name,b:d.brand,s:Math.round((1-d.price/p.price)*100)}))).sort((a,b)=>b.s-a.s).slice(0,7);
-$('#bars').innerHTML=rows.map(r=>`<div class="bar rv"><span>${r.a} → ${r.b}</span><div class="tr"><div class="fl" data-w="${r.s}"></div></div><b>−${r.s}%</b></div>`).join('');
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('.fl').forEach(f=>f.style.width=f.dataset.w+'%');
- if(e.target.classList.contains('stats'))count();io.unobserve(e.target)}}),{threshold:.15});
-$$('.rv,.stats').forEach(el=>io.observe(el));
-function count(){$$('.st b').forEach(b=>{const n=+b.dataset.n,d=+(b.dataset.d||0),s=b.dataset.s||'';let t=0;const id=setInterval(()=>{t+=n/50;if(t>=n){t=n;clearInterval(id)}b.textContent=t.toFixed(d)+s},30)})}
-const pet=$('#petals');const H=()=>pet.parentElement.offsetHeight;
-for(let i=0;i<16;i++){const p=document.createElement('i');p.className='pt';const s=.7+Math.random()*.9,dur=16+Math.random()*12;
- p.style.cssText=`left:${Math.random()*100}%;--dx:${(Math.random()*160-80)|0}px;--s:${s};--h:${H()}px;animation-duration:${dur}s,${dur}s,${5+Math.random()*3}s;animation-delay:${-Math.random()*dur}s,${-Math.random()*dur}s,${-Math.random()*5}s`;pet.appendChild(p)}
-addEventListener('resize',()=>$$('.pt').forEach(p=>p.style.setProperty('--h',H()+'px')));
-const st=$('#stamp');document.addEventListener('mousemove',e=>{const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);st.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*8}deg)`;
- $$('.d').forEach((d,i)=>d.style.translate=`${x*(14+i*6)}px ${y*(10+i*5)}px`);
- if(Math.random()<.25){const s=document.createElement('i');s.className='spark';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),900)}});
-let k=0;const sl=$$('.slide'),dt=$$('.dots i');setInterval(()=>{sl[k].classList.remove('on');dt[k].classList.remove('on');k=(k+1)%sl.length;sl[k].classList.add('on');dt[k].classList.add('on')},4000);
-go('',false);
+(function board(){const seen=new Set(),tiles=[];
+ PRODUCTS.forEach(o=>{const all=[{it:o,lab:`${o.brand} ${o.name}`,sub:'от $'+Math.min(...o.dupes.map(d=>d.price))+' · аналоги'},...o.dupes.map(d=>({it:d,lab:lbl(d.brand,d.name),sub:'вместо '+o.brand+' · $'+d.price}))];
+  all.forEach(x=>{const p=photoFor(x.it,o.type);if(p&&!seen.has(p)){seen.add(p);tiles.push({p,o,lab:x.lab,sub:x.sub})}})});
+ MOOD_EXTRA.forEach(p=>tiles.push({p,o:null}));
+ const order=[];const a=tiles.filter((_,i)=>i%2===0),b=tiles.filter((_,i)=>i%2===1);while(a.length||b.length){if(a.length)order.push(a.shift());if(b.length)order.push(b.shift())}
+ $('#masonry').innerHTML=order.map((t,i)=>`<figure class="tile rv ${t.o?'':'plain'}" ${t.o?`data-o="${t.o.name}"`:''}><img src="${encodeURI(t.p)}" alt="${t.lab||'Косметика'}" onerror="this.closest('.tile').remove()">${t.o?`<figcaption><b>${t.lab}</b><span>${t.sub}</span></figcaption>`:''}</figure>`).join('');
+ $('#masonry').onclick=e=>{const f=e.target.closest('.tile[data-o]');if(f)go(f.dataset.o)}})();
+
+/* ---- лепестки (только в шапках страниц) ---- */
+function petals(box,N){if(!box||reduce)return;const fh=(box.parentElement.offsetHeight||700)+70;box.style.setProperty('--fh',fh+'px');
+ for(let i=0;i<N;i++){const f=Math.random()<.55?'petal-blue.svg':'petal-white.svg',w=13+Math.random()*13,dur=17+Math.random()*12;
+  const im=document.createElement('img');im.src='assets/'+f;im.alt='';im.className='pt';
+  im.style.cssText=`left:${Math.random()*100}%;width:${w}px;--fh:${fh}px;--dx:${(Math.random()*200-100)|0}px;--r0:${(Math.random()*360)|0}deg;--o:.8;animation-duration:${dur}s,${dur}s,${5+Math.random()*4}s,${dur*(.6+Math.random())}s;animation-delay:${-Math.random()*dur}s,${-Math.random()*dur}s,${-Math.random()*6}s,0s`;
+  box.appendChild(im)}}
+petals($('#petalsH'),innerWidth<600?6:11);
+document.addEventListener('mousemove',e=>{if(reduce)return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;$$('.hero .dz,.hero .bow').forEach((d,i)=>d.style.translate=`${x*(10+i*6)}px ${y*(8+i*4)}px`)});
+
+/* ---- объём: наклон карточек и фото за курсором ---- */
+function tilt(e){const el=e.target.closest('.pc,.tile');if(!el||reduce)return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+ el.style.setProperty('--ry',((x-.5)*12).toFixed(1)+'deg');el.style.setProperty('--rx',((.5-y)*10).toFixed(1)+'deg')}
+function untilt(e){const el=e.target.closest&&e.target.closest('.pc,.tile');if(el){el.style.setProperty('--ry','0deg');el.style.setProperty('--rx','0deg')}}
+document.addEventListener('mousemove',tilt);document.addEventListener('mouseout',untilt);
+addEventListener('scroll',()=>{if(reduce)return;const y=scrollY;$$('.hero .bq-l,.hero .bq-r,.hero .cloud').forEach((d,i)=>d.style.translate=`0 ${(y*(.06+i*.02)).toFixed(1)}px`)},{passive:true});
+
+/* ---- страницы + перелистывание ---- */
+const PAGES=['home','catalog'];
+function showPage(id){PAGES.forEach(p=>$('#p-'+p).classList.toggle('on',p===id));page=id;
+ $$('.links a,.navbtn').forEach(a=>a.classList.toggle('cur',a.dataset.p===id));document.title=(id==='home'?'Dupe Finder — бюджетные аналоги люксовой косметики':'Каталог — Dupe Finder')}
+const CN=(()=>{const x=-.36,y=-.93,L=Math.hypot(x,y);return [x/L,y/L]})();
+function clipPoly(pts,f){const out=[];for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length],fa=f(a),fb=f(b);if(fa>=0)out.push(a);if((fa>=0)!==(fb>=0)){const t=fa/(fa-fb);out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}}return out}
+const polyCss=p=>p.length<3?'polygon(0 0,0 0,0 0)':'polygon('+p.map(q=>q[0].toFixed(1)+'px '+q[1].toFixed(1)+'px').join(',')+')';
+function setCurl(c,t){const W=c.W,H=c.H,n=CN,u=p=>n[0]*(p[0]-W)+n[1]*(p[1]-H);
+ const umax=Math.max(u([0,0]),u([W,0]),u([0,H])),s=umax*1.05*t,rect=[[0,0],[W,0],[W,H],[0,H]];
+ const vis=clipPoly(rect,p=>u(p)-s),rem=clipPoly(rect,p=>s-u(p));
+ const fl=rem.map(p=>{const d=2*(s-u(p));return [p[0]+d*n[0],p[1]+d*n[1]]});
+ c.page.style.clipPath=polyCss(vis);c.flap.style.clipPath=polyCss(fl);
+ const ang=Math.atan2(n[0],-n[1])*180/Math.PI,Lg=Math.abs(W*n[0])+Math.abs(H*n[1]);
+ const st=[W/2-n[0]*Lg/2,H/2-n[1]*Lg/2],d=n[0]*(W-st[0])+n[1]*(H-st[1])+s;
+ c.flap.style.background=`linear-gradient(${ang}deg,transparent ${d-2}px,#b7cbe3 ${d}px,#e6eff9 ${d+26}px,#fbfdff ${d+Math.max(90,s*.9)}px)`}
+function makeCurl(el){const hb=$('.head').getBoundingClientRect().bottom,pr=el.getBoundingClientRect();
+ const c=document.createElement('div');c.className='curl';c.style.top=Math.max(0,hb)+'px';
+ c.innerHTML='<div class="cl-pw"><div class="cl-page"><div class="sheet-in"></div></div></div><div class="cl-fw"><div class="cl-flap"></div></div>';
+ const cl=el.cloneNode(true);cl.classList.add('on');cl.removeAttribute('id');cl.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));cl.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
+ const si=c.querySelector('.sheet-in');si.appendChild(cl);si.style.transform=`translateY(${pr.top-Math.max(0,hb)}px)`;
+ document.body.appendChild(c);c.page=c.querySelector('.cl-page');c.flap=c.querySelector('.cl-flap');c.W=c.clientWidth;c.H=c.clientHeight;return c}
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function animateCurl(c,from,to,ms,done){const t0=performance.now();setCurl(c,from);
+ (function f(now){const p=Math.min(1,(now-t0)/ms),t=from+(to-from)*ease(p);setCurl(c,t);if(p<1)requestAnimationFrame(f);else done()})(t0)}
+function navigate(id){if(!PAGES.includes(id))id='home';if(id===page)return;
+ if(page===null||reduce){showPage(id);scrollTo(0,0);return}
+ if(turning)return;turning=true;
+ const from=page,fwd=PAGES.indexOf(id)>PAGES.indexOf(from);
+ const shade=document.createElement('div');shade.className='sheet-shade '+(fwd?'fwd':'back');document.body.appendChild(shade);
+ if(fwd){const c=makeCurl($('#p-'+from));setCurl(c,0);showPage(id);scrollTo(0,0);animateCurl(c,0,1,1250,()=>{c.remove();shade.remove();turning=false})}
+ else{scrollTo(0,0);const c=makeCurl($('#p-'+id));setCurl(c,1);animateCurl(c,1,0,1250,()=>{showPage(id);scrollTo(0,0);c.remove();shade.remove();turning=false})}}
+function nav(id){if(location.hash==='#/'+id)navigate(id);else location.hash='#/'+id}
+addEventListener('hashchange',()=>navigate(location.hash.replace('#/','')||'home'));
+document.addEventListener('click',e=>{const n=e.target.closest('[data-nav]');if(n){e.preventDefault();nav(n.dataset.nav)}});
+addEventListener('scroll',()=>{const h=document.documentElement;$('#progress').style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(()=>t.classList.remove('rv','in'),1000)}}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));
+go('',false);showPage(location.hash.replace('#/','')==='catalog'?'catalog':'home');
