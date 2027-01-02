@@ -1,55 +1,61 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dupe Finder — бюджетные двойники любимой косметики</title>
-<meta name="description" content="Найди нежный и доступный аналог дорогой косметики: цена, рейтинг, сходство и где купить.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="stylesheet" href="style.css"></head><body>
-<div class="progress" id="progress"></div>
-<header class="head"><nav class="nav"><a class="logo" href="#/home" data-nav="home"><img src="assets/daisy.svg" alt="">dupe<em>finder</em></a>
- <div class="links"><a href="#/home" data-p="home" data-nav="home">Главная</a><a href="#/catalog" data-p="catalog" data-nav="catalog">Каталог</a></div>
- <a class="navbtn" href="#/catalog" data-p="catalog" data-nav="catalog">Найти двойника ✿</a></nav></header>
+<!DOCTYPE html>
 
-<main class="book">
-<section class="pg on" id="p-home">
- <div class="hero">
-  <img class="cloud c1" src="assets/cloud.svg" alt=""><img class="cloud c2" src="assets/cloud.svg" alt=""><img class="cloud c3" src="assets/cloud.svg" alt="">
-  <img class="d bq-l" src="assets/bouquet.svg" alt=""><img class="d bq-r" src="assets/bouquet.svg" alt="">
-  <img class="d bow" src="assets/bow.svg" alt=""><img class="d bfly" src="assets/butterfly.svg" alt="">
-  <img class="d dz d1" src="assets/daisy.svg" alt=""><img class="d dz d2" src="assets/daisy-blue.svg" alt=""><img class="d dz d3" src="assets/rose.svg" alt="">
-  <div class="petals" id="petalsH" aria-hidden="true"></div>
-  <div class="wrap hero-in">
-   <p class="kicker rv">красота не должна быть дорогой ♡</p>
-   <h1 class="rv">Найди бюджетного <em>двойника</em><br>любимой косметики</h1>
-   <p class="lead rv">Напиши, о чём мечтаешь, — мы подберём нежные и доступные аналоги: с ценой, рейтингом и ссылкой, где их купить. Всё по-честному и по-милому ✿</p>
-   <div class="search rv" id="search"><form id="f" autocomplete="off"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" placeholder="Что хочется? Dior Lip Glow, La Mer, Fenty…" aria-label="Поиск"><button>Найти</button></form><div class="sug" id="sug"></div></div>
-   <div class="chips rv"><span class="try">попробуй:</span><span class="chipbox" id="chips"></span></div>
-   <p class="stat rv" id="stat"></p>
-  </div>
-  <div class="edge"></div>
- </div>
- <section class="board"><img class="side sl" src="assets/bouquet.svg" alt=""><img class="side sr" src="assets/bouquet.svg" alt=""><div class="wrap"><div class="sec-h rv"><img src="assets/daisy.svg" alt=""><div><h2>Нам нравится</h2><p>нажми на фото — покажем аналоги ✿</p></div><img src="assets/daisy-blue.svg" alt=""></div><div class="masonry" id="masonry"></div></div></section>
- <div class="ribbon-mq" aria-hidden="true"><div class="rmq"><span>✿ красота не должна быть дорогой</span><span>✿ двойники любимой косметики</span><span>✿ цена · рейтинг · где купить</span><span>✿ нежно и по-честному</span><span>✿ красота не должна быть дорогой</span><span>✿ двойники любимой косметики</span><span>✿ цена · рейтинг · где купить</span><span>✿ нежно и по-честному</span></div></div>
- <section class="how"><div class="wrap"><div class="sec-h rv"><h2>Как это работает</h2></div><div class="steps">
-  <div class="step rv"><img src="assets/daisy.svg" alt=""><h3>Напиши мечту</h3><p>Название люксового средства или любимый бренд.</p></div>
-  <div class="step rv"><img src="assets/rose.svg" alt=""><h3>Выбери двойника</h3><p>Цена, рейтинг и процент сходства — всё на виду.</p></div>
-  <div class="step rv"><img src="assets/daisy-blue.svg" alt=""><h3>Забери в магазине</h3><p>Кнопка «Где купить» приведёт прямо к покупке.</p></div></div></div></section>
-</section>
-
-<section class="pg" id="p-catalog">
- <div class="cat-top"><div class="petals" id="petalsC" aria-hidden="true"></div><img class="d c-l" src="assets/bouquet.svg" alt=""><img class="d c-r" src="assets/bouquet.svg" alt="">
-  <div class="wrap"><p class="kicker">каталог мечты</p><h1 class="h-cat">Выбери, что хочется заменить</h1><div class="tabs" id="tabs" role="tablist"></div></div></div>
- <div class="garland"></div>
- <div class="wrap cat"><img class="side sl" src="assets/bouquet.svg" alt=""><img class="side sr" src="assets/bouquet.svg" alt="">
-  <div class="lux" id="lux"></div>
-  <div class="bar2"><h2>Твои бюджетные двойники</h2><div class="tools"><label>Сортировка <select id="sort"><option value="sim">по сходству</option><option value="price">по цене</option><option value="rating">по рейтингу</option></select></label>
-   <label class="range">Бюджет до <b id="maxv">$0</b><input type="range" id="maxp" min="1" max="30" value="30"></label></div></div>
-  <div class="cards" id="cards"></div>
- </div>
-</section>
-<div class="ribbon-mq" aria-hidden="true"><div class="rmq"><span>✿ красота не должна быть дорогой</span><span>✿ двойники любимой косметики</span><span>✿ цена · рейтинг · где купить</span><span>✿ нежно и по-честному</span><span>✿ красота не должна быть дорогой</span><span>✿ двойники любимой косметики</span><span>✿ цена · рейтинг · где купить</span><span>✿ нежно и по-честному</span></div></div>
-</main>
-
-<footer class="foot"><div class="garland g2"></div><div class="wrap"><span class="logo sm"><img src="assets/daisy.svg" alt="">dupe<em>finder</em></span><p class="hand">сделано с любовью и щепоткой ромашек ♡</p><p class="fine">Цены и рейтинги ориентировочные. Ссылки могут быть партнёрскими.</p></div></footer>
-<div class="toast" id="toast"></div>
-<div class="pm" id="product-modal" aria-hidden="true"><div class="pm-panel" role="dialog" aria-modal="true" aria-label="Карточка товара"><button class="pm-close" id="modal-close" aria-label="Закрыть">✕</button><div id="modal-content"></div></div></div>
-<script src="data.js"></script><script src="app.js"></script></body></html>
+<html lang="ru"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Dupe Finder — бюджетные аналоги косметики</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&amp;family=Cormorant+Garamond:ital,wght@1,500&amp;family=Nunito:wght@300;400;600;700&amp;family=Caveat:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/><link href="assets/favicon.svg" rel="apple-touch-icon"/>
+<link href="style.css" rel="stylesheet"/><script>document.documentElement.classList.add('js')</script></head><body><div class="progress" id="progress"></div>
+<div class="ticker"><div class="tk"><span>✦ Korean Style Design</span><span>✦ Находи аналоги люкса</span><span>✦ Экономь до 90%</span><span>✦ Цены · отзывы · где купить</span><span>✦ Korean Style Design</span><span>✦ Находи аналоги люкса</span><span>✦ Экономь до 90%</span><span>✦ Цены · отзывы · где купить</span></div></div>
+<nav class="nav head"><a class="logo" href="#/home">Dupe<i>✦</i>Finder</a><div class="links"><a href="#/home">Поиск</a><a href="#/catalog">Аналоги</a><a href="#/saving">Топ экономии</a><a href="#/reviews">Отзывы</a></div><a class="navbtn" href="#/home">Найти аналог</a></nav>
+<main id="book"><div class="pg on" id="p-home"><section class="hero" id="top">
+<div class="petals" id="petals"></div>
+<img alt="" class="d bow" src="assets/bow.svg"/><img alt="" class="d bfly" src="assets/butterfly.svg"/>
+<img alt="" class="d flw-l" src="assets/flowers.svg"/><img alt="" class="d branch" src="assets/branch.svg"/>
+<div class="wrap hero-grid">
+<div class="stamp" id="stamp"><div class="stamp-in"><img alt="" src="assets/tulips.svg"/><img alt="" class="photo" onerror="this.remove()" src="assets/photos/photo1.jpg"/><span class="brandtag">DUPE<br/><small>FINDER</small></span></div></div>
+<div class="hero-r">
+<p class="kicker rv">✦ luxury look · budget price</p>
+<h1 class="rv"><span>БЮДЖЕТНЫЙ</span> <span>АНАЛОГ</span> <span>ДЛЯ ТВОЕЙ</span> <span>ЛЮКС-КОСМЕТИКИ</span></h1>
+<p class="lead rv">Мечтаешь о люксовой помаде, креме или сыворотке, но цена кусается? Введи название продукта — мы найдём похожие средства, покажем цену, рейтинг и где купить. Красота не должна быть дорогой.</p>
+<div class="search rv" id="search"><form autocomplete="off" id="f"><input id="q" placeholder="Например: Dior Lip Glow, La Mer, Fenty…"/><button>Найти</button></form><div class="sug" id="sug"></div></div>
+<div class="chips rv" id="chips"></div>
+</div>
+</div>
+<img alt="" class="ribbon" src="assets/ribbon.svg"/>
+</section><section class="duel" id="duel"><div class="wrap">
+<p class="duel-k">✦ пара дня · dupe of the day</p>
+<div class="duel-stage" id="duelStage"></div>
+<div class="duel-dots" id="duelDots"></div>
+</div></section><section class="band"><div class="mq"><div class="mqi" id="mq"></div></div>
+<div class="wrap stats"><div class="st"><b data-n="8">0</b><span>люксовых продуктов</span></div><div class="st"><b data-n="90" data-s="%">0</b><span>макс. экономия</span></div><div class="st"><b data-n="42">0</b><span>бюджетных аналогов</span></div><div class="st"><b data-d="1" data-n="4.5">0</b><span>средний рейтинг</span></div></div></section></div><div class="pg" id="p-catalog"><section class="results" id="results"><div class="vl">RESULTS</div>
+<div class="wrap">
+<div class="tabs-wrap"><p class="tabs-k">Каталог люкса — выбери или введи в поиске</p><div class="tabs" id="tabs"></div></div>
+<div class="res-top"><div class="bluebox rv" id="lux"></div><div class="arch rv" id="arch"></div></div>
+<h2 class="h2 rv">Бюджетные аналоги</h2>
+<div class="toolbar"><div class="sort" id="sort"><span>Сортировка:</span><button class="on" data-s="sim">Сходство</button><button data-s="price">Цена</button><button data-s="rating">Рейтинг</button></div>
+<label class="range">Бюджет до <b id="maxv">$0</b><input id="maxp" max="30" min="1" type="range" value="30"/></label><span class="count" id="count"></span></div>
+<div class="cards" id="cards"></div>
+</div>
+</section></div><div class="pg" id="p-saving"><section class="save" id="top-save"><div class="wrap"><h2 class="h2 rv">Топ экономии</h2><div class="bars" id="bars"></div></div></section></div><div class="pg" id="p-reviews"><section class="reviews" id="reviews"><div class="wrap"><h2 class="h2 rv">Отзывы</h2>
+<div class="slider rv"><div class="slide on">«Нашла замену любимому бальзаму Dior за 6 долларов — разницы почти нет!» <b>— Алина</b></div>
+<div class="slide">«CeraVe вместо La Mer — кожа довольна, кошелёк тоже.» <b>— Мария</b></div>
+<div class="slide">«Удобно видеть цену и процент сходства сразу.» <b>— Дарья</b></div>
+<div class="dots"><i class="on"></i><i></i><i></i></div></div></div></section></div></main>
+<footer class="foot"><div class="wrap fw"><div class="madeby">Made with ♡ Dupe Finder · Аффилиатные ссылки могут приносить комиссию</div>
+<div class="fl"><img alt="" class="logo-i" src="assets/logo.svg"/><span class="handle">@dupe.finder</span></div><button class="help-open" id="help-open" type="button">Как это работает?</button></div><img alt="" class="flw-r" src="assets/flowers.svg"/><p class="copy">©2026 copyright dupe.finder | All Of Deserved</p></footer>
+<div aria-hidden="true" class="pm" id="product-modal"><div aria-label="Карточка товара" aria-modal="true" class="pm-panel" role="dialog"><button aria-label="Закрыть" class="pm-close" id="modal-close">✕</button><div id="modal-content"></div></div></div>
+<div aria-hidden="true" class="guide" id="guide"><section aria-labelledby="guide-title" aria-modal="true" class="guide-paper" role="dialog"><button aria-label="Закрыть инструкцию" class="guide-close" id="guide-close" type="button">×</button>
+<header class="guide-head"><span>DUPE FINDER · ТВОЙ МАЛЕНЬКИЙ ПУТЕВОДИТЕЛЬ</span><h2 id="guide-title">От дорогой мечты — к приятной цене</h2><p>Пройди дорожку из пяти остановок. Ничего оплачивать на нашем сайте не нужно.</p></header>
+<div class="guide-map">
+<article class="stop s1"><span class="stop-n">01</span><div class="stop-icon">⌕</div><small>СТАРТ · ЛЮБИМЫЙ ПРОДУКТ</small><h3>Напиши, что ищешь</h3><p>На главной странице найди строку поиска. Напиши название дорогого средства или его бренд — например, <b>Dior Lip Glow</b> или <b>La Mer</b>. Нажми «Найти».</p><div class="guide-tip">Не помнишь название? Нажми на знакомый бренд под поиском.</div></article>
+<div aria-hidden="true" class="trail t1">↓</div>
+<article class="stop s2"><span class="stop-n">02</span><div class="stop-icon">✿</div><small>ОСТАНОВКА · КАТАЛОГ</small><h3>Посмотри бюджетные аналоги</h3><p>Откроется каталог. Сверху — выбранный дорогой продукт и его цена. Ниже — похожие, более доступные средства. На каждой карточке есть название, цена, рейтинг и ориентировочное сходство.</p><div class="guide-tip">Аналог — не копия. Похожий эффект не означает одинаковый состав.</div></article>
+<div aria-hidden="true" class="trail t2">↓</div>
+<article class="stop s3"><span class="stop-n">03</span><div class="stop-icon">$</div><small>ПОВОРОТ · ТВОЙ БЮДЖЕТ</small><h3>Выбери удобную цену</h3><p>Хочется подешевле? В блоке «Сортировка» нажми «Цена». Ползунок «Бюджет до» можно передвинуть: останутся средства не дороже указанной суммы. Все цены с символом $ указаны в долларах.</p><div class="guide-tip">Не видишь подходящих вариантов? Передвинь ползунок вправо, чтобы увеличить бюджет.</div></article>
+<div aria-hidden="true" class="trail t3">↓</div>
+<article class="stop s4"><span class="stop-n">04</span><div class="stop-icon">♡</div><small>ПРИВАЛ · ЗНАКОМСТВО</small><h3>Открой понравившийся товар</h3><p>Нажми на фото или название аналога. Откроется карточка с описанием, ценой, рейтингом и другими сведениями о средстве. Чтобы вернуться, нажми крестик в углу окна.</p><div class="guide-tip">Если у тебя чувствительная кожа или аллергия, обязательно проверь полный состав у производителя.</div></article>
+<div aria-hidden="true" class="trail t4">↓</div>
+<article class="stop s5"><span class="stop-n">05</span><div class="stop-icon">↗</div><small>ФИНИШ · В МАГАЗИН</small><h3>Нажми «Где купить»</h3><p>Откроется другая вкладка — сайт магазина. Выбирай нужное средство там. Доставка, оплата и заказ оформляются у магазина, а не у Dupe Finder.</p><div class="guide-tip">Ссылка может вести на главную магазина: тогда найди средство по названию. Перед оплатой проверь цену, оттенок, объём и условия доставки.</div></article>
+<div aria-hidden="true" class="map-decor perfume"><svg viewbox="0 0 90 120"><rect fill="#6f93bd" height="24" rx="4" width="24" x="33" y="4"></rect><rect fill="#d5c795" height="9" rx="3" width="32" x="29" y="27"></rect><rect fill="#dbeafa" height="72" rx="14" stroke="#8fafd5" stroke-width="3" width="66" x="12" y="38"></rect><rect fill="#fff" height="28" rx="4" width="46" x="22" y="65"></rect><text fill="#5d83b0" font-size="10" text-anchor="middle" x="45" y="83">PARFUM</text></svg></div>
+<img alt="" class="map-decor flower" src="assets/flowers.svg"/><img alt="" class="map-decor butterfly" src="assets/butterfly.svg"/><img alt="" class="map-decor bow-guide" src="assets/bow.svg"/>
+</div><footer class="guide-end"><p>Цены, рейтинги и сходство в каталоге ориентировочные. Актуальную информацию уточняй в магазине.</p><button id="guide-go" type="button">Всё понятно — найти аналог</button></footer></section></div><script src="data.js"></script><script src="app.js"></script></body></html>
